@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MIWEB_MANUEL_PARRAGA</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .proyecto { border: 1px solid #ccc; padding: 15px; border-radius: 8px; max-width: 500px; }
+        button { margin-top: 10px; cursor: pointer; padding: 5px 10px; }
+        h1 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <div class="proyecto">
+        <h1>Proyecto: MIWEB_MANUEL_PARRAGA</h1>
+        <p><strong>Alumno:</strong> Manuel Parraga</p>
+        <hr>
+
+        <h3>1. Calcular Suma</h3>
+        <button onclick="sumar()">Ejecutar Suma</button>
+
+        <h3>2. Calcular Factorial</h3>
+        <button onclick="factorial()">Ejecutar Factorial</button>
+
+        <h3>3. Serie Fibonacci (Rama WEB1)</h3>
+        <button onclick="fibonacci()">Generar Serie</button>
+    </div>
+
+    <script>
+        // Función Suma
+        function sumar() {
+            let n1 = parseFloat(prompt("Ingresa el primer número:"));
+            let n2 = parseFloat(prompt("Ingresa el segundo número:"));
+            alert("El resultado de la suma es: " + (n1 + n2));
+        }
+
+        // Función Factorial
+        function factorial() {
+            let n = parseInt(prompt("Ingresa un número para el factorial:"));
+            let res = 1;
+            for(let i = 1; i <= n; i++) { res *= i; }
+            alert("El factorial de " + n + " es: " + res);
+        }
+
+        // Función Fibonacci
+        function fibonacci() {
+            let n = parseInt(prompt("¿Cuántos números de Fibonacci quieres?"));
+            let a = 0, b = 1, temp;
+            let serie = [];
+            for(let i = 0; i < n; i++) {
+                serie.push(a);
+                temp = a + b;
+                a = b;
+                b = temp;
+            }
+            alert("Serie Fibonacci: " + serie.join(", "));
+        }
+    </script>
+
+</body>
+</html>
